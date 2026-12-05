@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katargam 3D Traffic</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="/web/style.css">
+  <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/deck.gl@9.4.0/dist.min.js"></script>
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- loading -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <div id="loading-text">Loading Katargam…</div>
+  </div>
+
+  <!-- top-left: title + live summary -->
+  <div id="title" class="glass">
+    <div class="name">Katargam <span>· Surat</span></div>
+    <div id="summary" class="muted">connecting…</div>
+  </div>
+
+  <!-- top-right: statistics -->
+  <div id="stats" class="glass">
+    <div class="big-row">
+      <div><div id="s-coll" class="big crash">0</div><div class="muted">collisions</div></div>
+      <div><div id="s-rate" class="big">0.0</div><div class="muted">per minute</div></div>
+      <div><div id="s-crashed" class="big">0</div><div class="muted">cars stopped</div></div>
+    </div>
+    <div class="bar" title="rear-end / side / head-on">
+      <div id="b-rear" class="seg rear"></div><div id="b-side" class="seg side"></div><div id="b-head" class="seg head"></div>
+    </div>
+    <div class="legend-row muted">
+      <span class="dot rear"></span>rear-end <b id="s-rear">0</b>
+      <span class="dot side"></span>side <b id="s-side">0</b>
+      <span class="dot head"></span>head-on <b id="s-head">0</b>
+    </div>
+    <table class="kv">
+      <tr><td>Per 100 km</td><td id="s-100km">–</td></tr>
+      <tr><td>Trips done</td><td id="s-trips">–</td></tr>
+      <tr><td>Distance</td><td id="s-km">–</td></tr>
+      <tr><td>Avg speed</td><td id="s-speed">–</td></tr>
+    </table>
+    <div id="s-recent"></div>
+  </div>
+
+  <!-- bottom-left: followed car -->
+  <div id="carcard" class="glass hidden">
+    <div class="car-head">
+      <span id="c-swatch" class="swatch"></span>
+      <span id="c-name">Car 1</span>
+      <span id="c-state" class="pill"></span>
+    </div>
+    <div class="speed-row">
+      <div><span id="c-speed" class="speed">0</span><span class="unit">km/h</span></div>
+      <div id="c-limit" class="limit" title="speed limit">30</div>
+    </div>
+    <div id="c-dest" class="dest">–</div>
+    <div class="progress"><div id="c-progress"></div></div>
+    <div id="c-meta" class="muted small">–</div>
+  </div>
+
+  <!-- bottom-center: controls -->
+  <div id="toolbar" class="glass">
+    <button id="t-pause" title="Pause / resume (Space)">⏸</button>
+    <div class="seg-group" id="t-speeds" title="Simulation speed ([ and ])">
+      <button data-speed="1">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button><button data-speed="8">8×</button><button data-speed="16">16×</button>
+    </div>
+    <span class="sep"></span>
+    <button id="t-follow" title="Follow the next car (Tab)">🚗 Next car</button>
+    <button id="t-overview" title="Overview (O)">🗺 Overview</button>
+    <button id="t-crash" title="Fly to the latest crash (K)">💥 Last crash</button>
+    <span class="sep"></span>
+    <button id="t-places" class="on" title="Important places (I)">📍</button>
+    <button id="t-help" title="Help (H)">?</button>
+  </div>
+
+  <!-- crash notifications -->
+  <div id="toasts"></div>
+
+  <!-- help -->
+  <div id="help" class="glass hidden">
+    <h3>Katargam 3D traffic</h3>
+    <table>
+      <tr><td>Click a car</td><td>chase camera behind it</td></tr>
+      <tr><td>Tab / F</td><td>next car / stop following</td></tr>
+      <tr><td>O</td><td>overview</td></tr>
+      <tr><td>K</td><td>fly to the latest crash</td></tr>
+      <tr><td>Space, [ ]</td><td>pause, simulation speed</td></tr>
+      <tr><td>I / R</td><td>places / road outlines</td></tr>
+      <tr><td>Drag, wheel</td><td>move, zoom</td></tr>
+      <tr><td>Right-drag</td><td>tilt and rotate</td></tr>
+    </table>
+    <div class="legend" id="legend"></div>
+    <p class="muted small">Buildings: real outlines (Microsoft / Google via Overture Maps), heights estimated.
+      Cars are 3.9 × 1.75 m, drawn to scale, driving on the left. Cars are blind to each other for now,
+      which is why they crash.</p>
+    <p class="muted small">Press H to close.</p>
+  </div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>
